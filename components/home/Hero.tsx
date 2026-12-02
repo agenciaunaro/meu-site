@@ -7,11 +7,11 @@ import { Button } from "@/components/Button";
  * A ficha ao lado acompanha a troca com um exemplo ilustrativo de planejamento (sem números ou resultados).
  */
 const scenarios = [
-  { word: "o seu negócio", seg: "Ponto de partida", r: "Entender o negócio, o mercado e a concorrência", o: "Definir prioridades e onde investir", d: "Construir uma marca lembrada pelo público certo" },
-  { word: "a sua clínica", seg: "Clínica de saúde", r: "Como os pacientes pesquisam antes de agendar", o: "Priorizar os procedimentos com mais procura", d: "Comunicação que transmite confiança antes da consulta" },
-  { word: "a sua loja", seg: "Varejo de moda", r: "Comportamento das clientes e da concorrência local", o: "Calendário de coleções e divisão da verba entre canais", d: "Conteúdo e identidade que tornam a marca desejada" },
-  { word: "a sua indústria", seg: "Indústria B2B", r: "Compradores, ciclo de venda e concorrentes", o: "Site com catálogo, SEO e campanhas para cotação", d: "Ser reconhecida como referência técnica no segmento" },
-  { word: "o seu escritório", seg: "Serviços profissionais", r: "Áreas de atuação com mais demanda na região", o: "Conteúdo e site organizados por área", d: "Autoridade construída com conteúdo útil e consistente" },
+  { word: "o seu negócio", seg: "Ponto de partida", r: "Ser encontrada e lembrada pelo público certo", o: "Explicar com clareza por que escolher a empresa", d: "Transformar confiança em preferência e contato" },
+  { word: "a sua clínica", seg: "Clínica de saúde", r: "Aparecer quando os pacientes pesquisam na região", o: "Explicar procedimentos e tirar dúvidas antes da consulta", d: "Confiança que leva ao agendamento" },
+  { word: "a sua loja", seg: "Varejo de moda", r: "Presença na região e nas redes das clientes certas", o: "Mostrar coleções, qualidade e diferenciais da loja", d: "Conteúdo e experiência que tornam a marca desejada" },
+  { word: "a sua indústria", seg: "Indústria B2B", r: "Ser encontrada pelos compradores do segmento", o: "Catálogo, conteúdo técnico e casos que geram confiança", d: "Preferência na hora de pedir a cotação" },
+  { word: "o seu escritório", seg: "Serviços profissionais", r: "Visibilidade nas áreas de atuação com mais demanda", o: "Conteúdo útil que explica cada área com clareza", d: "Autoridade que leva o cliente a escolher o escritório" },
 ];
 
 export function Hero() {

@@ -1,27 +1,27 @@
-/** Método ROD: metodologia oficial da Unaro. */
+/** Método ROD: metodologia oficial da Unaro (fundamentação validada pelo fundador em dez/2026). */
 export const rod = [
   {
     letter: "R",
     title: "Reconhecimento",
     text: [
-      "Antes de desenvolver qualquer campanha, buscamos compreender o negócio, o mercado, os concorrentes, o comportamento do público e as oportunidades existentes.",
-      "O objetivo é identificar o cenário real da empresa antes de definir as estratégias.",
+      "Construímos presença, visibilidade e reconhecimento da marca entre os públicos que realmente importam para o negócio, com posicionamento, presença regional, SEO, GEO e mídia.",
+      "O objetivo não é falar com o maior número de pessoas. É fazer a marca ser encontrada e lembrada por quem pode se tornar cliente.",
     ],
   },
   {
     letter: "O",
     title: "Orientação",
     text: [
-      "Com base no diagnóstico, construímos uma direção estratégica alinhada à identidade da marca, aos objetivos comerciais e às necessidades do público.",
-      "É nessa etapa que organizamos as ações, definimos prioridades e direcionamos a comunicação e os investimentos.",
+      "Transformamos reconhecimento em compreensão, consideração e confiança, com conteúdo que responde perguntas reais, diferenciais bem comunicados, estudos de caso e provas.",
+      "É nessa etapa que o consumidor entende por que deveria escolher a empresa e decide com mais consciência.",
     ],
   },
   {
     letter: "D",
     title: "Desejo",
     text: [
-      "Trabalhamos para construir uma marca que seja reconhecida, valorizada e desejada pelo público certo.",
-      "A proposta é desenvolver uma comunicação que gere conexão, fortaleça o posicionamento e contribua para oportunidades comerciais.",
+      "Construímos percepção de valor, preferência e intenção de compra, com experiência comercial, campanhas de conversão, landing pages e integração com WhatsApp e CRM.",
+      "Desejo não é urgência artificial. É preferência legítima, construída com valor percebido e confiança.",
     ],
   },
 ];
