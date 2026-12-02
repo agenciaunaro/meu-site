@@ -9,10 +9,13 @@ import { PostCard } from "@/components/PostCard";
 import { ServicesIndex, Founder, ContactSection } from "@/components/sections";
 import { getCategories, getPosts, getProjects } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, ids } from "@/lib/schema";
+
 
 export const metadata: Metadata = buildMetadata({
-  title: "Unaro | Agência de marketing personalizado em Curitiba",
-  description: "Estratégia, tráfego pago, conteúdo, sites e CRM planejados a partir do negócio de cada cliente. Conheça a Unaro e o Método ROD.",
+  title: "Unaro | Agência de marketing digital personalizado em Curitiba",
+  description: "Agência de marketing em Curitiba: tráfego pago, criação de sites, SEO, conteúdo e CRM planejados a partir do negócio de cada cliente com o Método ROD.",
   path: "/",
 });
 export const revalidate = 300;
@@ -26,6 +29,7 @@ export default async function Home() {
   return (
     <>
       <Hero />
+      <JsonLd data={graph(webPage({ path: "/", name: "Unaro | Agência de marketing digital personalizado em Curitiba", description: "Agência de marketing em Curitiba que planeja tráfego pago, sites, SEO, conteúdo e CRM a partir do negócio de cada cliente.", about: [ids.org, ids.rod], mainEntity: ids.org, image: "/og-default.png" }))} />
 
       {/* Sobre */}
       <section className="container-x section-y" aria-labelledby="sobre-titulo">

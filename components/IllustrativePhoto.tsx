@@ -12,13 +12,10 @@ export function IllustrativePhoto({ src, alt, className = "", sizes = "100vw", n
   return (
     <figure className={`relative overflow-hidden rounded-[1.5rem] bg-mist ${className}`}>
       {exists ? (
-        <>
-          <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
-          <figcaption className="absolute bottom-4 left-4 rounded-full bg-paper/85 px-3 py-1 text-[0.72rem] text-ash backdrop-blur">Imagem ilustrativa</figcaption>
-        </>
+        <Image src={src} alt={alt} fill sizes={sizes} className="object-cover" />
       ) : (
         <div className="absolute inset-0 grid place-items-center text-center">
-          <div><span className="mx-auto block h-px w-16 bg-stone" /><p className="t-eyebrow mt-5 text-stone">Imagem ilustrativa</p><p className="mt-2 text-[0.88rem] text-stone">{note}</p></div>
+          <div><span className="mx-auto block h-px w-16 bg-stone" /><p className="mt-5 text-[0.88rem] text-stone">{note}</p></div>
         </div>
       )}
     </figure>

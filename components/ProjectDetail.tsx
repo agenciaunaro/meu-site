@@ -8,6 +8,7 @@ import { BrowserFrame, PhoneFrame, DevicePair } from "./Device";
 import { DemoBadge } from "./DemoBadge";
 import { Reveal } from "./Reveal";
 import { JsonLd } from "./JsonLd";
+import { graph, webPage, caseId, serviceId, serviceForProjectType, ids } from "@/lib/schema";
 import { caseHref } from "./CaseFeature";
 import { waLink, absoluteUrl } from "@/lib/site";
 
@@ -193,7 +194,17 @@ export function ProjectDetail({ p, base, crumbs, next }: { p: Project; base: str
         </nav>
       )}
 
-      {!p.demo && <JsonLd data={{ "@context": "https://schema.org", "@type": "CreativeWork", name: p.client, about: p.segment, description: p.summary, url: absoluteUrl(`${base}/${p.slug}`), creator: { "@id": absoluteUrl("/#organizacao") }, ...(p.url ? { sameAs: p.url } : {}) }} />}
+      {!p.demo && <JsonLd data={graph(
+        webPage({ path: `${base}/${p.slug}`, name: `${p.client} | Projeto Unaro`, description: p.summary, image: p.cover.src, datePublished: p.publishedAt, mainEntity: caseId(`${base}/${p.slug}`), about: [...new Set(p.types.map((t) => serviceForProjectType[t]).filter(Boolean))].map(serviceId) }),
+        {
+          "@type": "CreativeWork", "@id": caseId(`${base}/${p.slug}`), name: p.client, description: p.summary, url: absoluteUrl(`${base}/${p.slug}`),
+          image: absoluteUrl(p.cover.src), genre: "Case de marketing", inLanguage: "pt-BR", creator: { "@id": ids.org },
+          ...(p.publishedAt ? { datePublished: p.publishedAt } : {}),
+          about: [{ "@type": "Thing", name: p.segment }, ...[...new Set(p.types.map((t) => serviceForProjectType[t]).filter(Boolean))].map((s) => ({ "@id": serviceId(s) }))],
+          ...(p.location ? { locationCreated: { "@type": "Place", name: p.location } } : {}),
+          ...(p.url ? { sameAs: p.url } : {}),
+        },
+      )} />}
     </>
   );
 }

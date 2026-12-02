@@ -2,6 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage } from "@/lib/schema";
+
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({ title: "Política de Privacidade", description: "Como a Unaro coleta, usa e protege os dados pessoais enviados pelo site, de acordo com a LGPD.", path: "/politica-de-privacidade" });
@@ -10,6 +13,7 @@ export default function Privacidade() {
   return (
     <article className="container-x pb-24 pt-36 sm:pt-44">
       <Breadcrumbs items={[{ href: "/politica-de-privacidade", label: "Política de Privacidade" }]} />
+      <JsonLd data={graph(webPage({ path: "/politica-de-privacidade", name: "Política de Privacidade", description: "Política de Privacidade do site da Unaro." }))} />
       <h1 className="t-h1 mt-10 max-w-[14ch]">Política de Privacidade</h1>
       <p className="mt-6 text-ash">Última atualização: novembro de 2026. Documento-base, revisar com assessoria jurídica antes da publicação.</p>
       <div className="prose-unaro mt-14 max-w-3xl">

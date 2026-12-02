@@ -6,6 +6,9 @@ import { Rod } from "@/components/Rod";
 import { IllustrativePhoto } from "@/components/IllustrativePhoto";
 import { Reveal } from "@/components/Reveal";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, ids } from "@/lib/schema";
+
 
 export const metadata: Metadata = buildMetadata({
   title: "Sobre a Unaro | Agência de marketing personalizado em Curitiba",
@@ -26,6 +29,7 @@ export default function SobrePage() {
       <PageHead eyebrow="Sobre a Unaro" title={<>Uma agência <span className="serif-accent">próxima</span> do seu negócio.</>}
         text="A Unaro é uma agência de marketing personalizado que atua com estratégia, conteúdo, mídia paga, desenvolvimento de sites e soluções digitais. Nosso trabalho começa entendendo o que cada empresa precisa, quais oportunidades existem e como o marketing pode contribuir para seus objetivos.">
         <Breadcrumbs items={[{ href: "/sobre", label: "Sobre a Unaro" }]} />
+        <JsonLd data={graph(webPage({ path: "/sobre", type: "AboutPage", name: "Sobre a Unaro", description: "Quem é a Unaro, agência de marketing personalizado em Curitiba, como trabalha e quem está à frente da agência.", about: [ids.org, ids.founder, ids.rod], mainEntity: ids.org }))} />
       </PageHead>
 
       <section className="container-x pb-24">

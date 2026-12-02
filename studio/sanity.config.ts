@@ -2,6 +2,8 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { visionTool } from "@sanity/vision";
 import { schemaTypes } from "./schemas";
+import { SeoControlCenter } from "./tools/SeoControlCenter";
+import { AiVisibility } from "./tools/AiVisibility";
 
 export default defineConfig({
   name: "unaro",
@@ -19,10 +21,22 @@ export default defineConfig({
         S.documentTypeListItem("project").title("Projetos e sites"),
         S.documentTypeListItem("service").title("Serviços"),
         S.documentTypeListItem("testimonial").title("Depoimentos reais"),
+        S.divider(),
+        S.listItem().title("Crescimento orgânico").child(S.list().title("Crescimento orgânico").items([
+          S.documentTypeListItem("editorialItem").title("Calendário editorial (pautas)"),
+          S.documentTypeListItem("aiVisibilityCheck").title("Testes de visibilidade em IA"),
+          S.documentTypeListItem("externalMention").title("Menções externas"),
+        ])),
         S.listItem().title("Configurações do site").child(S.document().schemaType("siteSettings").documentId("siteSettings")),
       ]),
     }),
     visionTool(),
+  ],
+  // Painéis próprios (aparecem no topo do Studio). Só leem dados do próprio CMS.
+  tools: (prev) => [
+    ...prev,
+    { name: "seo-geo", title: "SEO e GEO", component: SeoControlCenter },
+    { name: "ai-visibility", title: "AI Visibility", component: AiVisibility },
   ],
   schema: { types: schemaTypes },
 });

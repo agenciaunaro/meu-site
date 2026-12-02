@@ -3,13 +3,16 @@ import Link from "next/link";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CookiePrefsButton } from "@/components/CookieConsent";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage } from "@/lib/schema";
+
 import { site } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({ title: "Política de Cookies", description: "Quais cookies o site da Unaro utiliza, para que servem e como gerenciar suas preferências.", path: "/politica-de-cookies" });
 
 const rows = [
   ["Necessários", "Registro da sua escolha sobre cookies (armazenado no próprio navegador) e recursos essenciais de funcionamento e segurança do site.", "Sempre ativos"],
-  ["Análise", "Google Analytics 4, por meio do Google Tag Manager. Mostram páginas visitadas, origem do acesso e tipo de dispositivo, de forma agregada. Podem incluir cookies como _ga e _ga_*.", "Somente com consentimento"],
+  ["Análise", "Google Analytics 4, por meio do Google Tag Manager. Mostram páginas visitadas, origem do acesso e tipo de dispositivo, de forma agregada. Podem incluir cookies como _ga e _ga_* e o registro da origem da visita durante a sessão (por exemplo, busca do Google ou ChatGPT), sem identificar você.", "Somente com consentimento"],
   ["Marketing", "Tags do Google Ads e Meta Pixel. Medem conversões de campanhas e permitem anúncios para quem já visitou o site. Podem incluir cookies como _gcl_au e _fbp.", "Somente com consentimento"],
 ];
 
@@ -17,6 +20,7 @@ export default function PoliticaCookies() {
   return (
     <article className="container-x pb-24 pt-36 sm:pt-44">
       <Breadcrumbs items={[{ href: "/politica-de-cookies", label: "Política de Cookies" }]} />
+      <JsonLd data={graph(webPage({ path: "/politica-de-cookies", name: "Política de Cookies", description: "Política de Cookies do site da Unaro." }))} />
       <h1 className="t-h1 mt-10 max-w-[14ch]">Política de Cookies</h1>
       <p className="mt-6 text-ash">Última atualização: novembro de 2026. Documento-base, revisar com assessoria jurídica antes da publicação.</p>
       <div className="prose-unaro mt-14 max-w-3xl">

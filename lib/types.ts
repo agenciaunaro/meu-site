@@ -18,9 +18,15 @@ export type Post = {
   publishedAt: string; // ISO
   updatedAt?: string;
   author?: string;
+  reviewer?: string; // quem revisou (aparece quando diferente do autor)
   cover: { src: string; alt: string };
   seoTitle?: string;
   seoDescription?: string;
+  canonical?: string; // definido no CMS só quando a página copia outra
+  noindex?: boolean; // fora do Google e do sitemap
+  ogImage?: string; // imagem de compartilhamento (padrão: capa)
+  intent?: string; // intenção de busca (planejamento)
+  cluster?: string; // cluster temático (planejamento)
   related?: string[]; // slugs
   serviceCta: string; // slug de serviço
   keyword?: string; // palavra-chave principal (hipótese editorial)

@@ -33,7 +33,7 @@ export const services: Service[] = [
       { title: "Reuniões de análise", text: "Encontros periódicos para olhar os resultados junto com o cliente e alinhar marketing e comercial." },
     ],
     differentials: [
-      "As campanhas seguem o Método ROD: primeiro o reconhecimento do negócio e do mercado, depois a escolha das plataformas.",
+      "As campanhas seguem o Método ROD. Primeiro vem o diagnóstico do negócio e do mercado, depois a escolha das plataformas.",
       "Quem planeja também acompanha. O cliente fala diretamente com quem está operando a conta.",
       "Conversões configuradas antes do investimento, para que as decisões sejam tomadas com base em dados reais.",
       "Integração com conteúdo, site e CRM, porque o anúncio é só o começo da venda.",
@@ -45,13 +45,13 @@ export const services: Service[] = [
       { q: "Preciso ter um site para anunciar?", a: "Não é obrigatório, já que algumas campanhas podem levar direto ao WhatsApp ou a formulários das plataformas. Mas uma página bem construída costuma melhorar a qualidade dos contatos e dá mais controle sobre a mensuração." },
       { q: "Com que frequência recebo relatórios?", a: "Combinamos a periodicidade no início do trabalho. Além dos relatórios, o acompanhamento é contínuo e você pode falar com a gente sempre que precisar." },
     ],
-    relatedPosts: ["antes-de-contratar-agencia-de-trafego-pago", "como-integrar-marketing-e-crm"],
+    relatedPosts: ["quanto-investir-em-google-ads", "google-ads-ou-meta-ads"],
     cta: {
       title: "Quer entender como os anúncios podem funcionar para a sua empresa?",
       text: "Conte qual é o seu negócio, onde você atende e como as vendas acontecem hoje. A partir disso, mostramos um caminho possível para as campanhas.",
       whatsappMessage: "Olá, Unaro! Quero conversar sobre tráfego pago (Google Ads e Meta Ads) para a minha empresa.",
     },
-    seoTitle: "Gestão de tráfego pago em Curitiba | Google Ads e Meta Ads",
+    seoTitle: "Gestão de tráfego pago em Curitiba com Google e Meta Ads",
     seoDescription: "Planejamento e gestão de campanhas no Google Ads e Meta Ads com foco no objetivo do negócio, mensuração correta e relatórios comentados.",
     portfolioType: "trafego-pago",
   },
@@ -94,12 +94,12 @@ export const services: Service[] = [
     ],
     faq: [
       { q: "Quanto tempo leva para criar um site?", a: "Uma landing page costuma ser mais rápida que um site institucional com várias páginas e blog. O prazo depende do escopo e da disponibilidade de materiais como fotos, textos e logotipo. Definimos o cronograma junto com você no início do projeto." },
-      { q: "Landing page ou site institucional: qual escolher?", a: "A landing page funciona bem para campanhas com uma oferta específica. O site institucional apresenta a empresa como um todo e ajuda na presença orgânica. Muitas empresas precisam dos dois. Escrevemos um artigo sobre isso no blog." },
+      { q: "Landing page ou site institucional, qual escolher?", a: "A landing page funciona bem para campanhas com uma oferta específica. O site institucional apresenta a empresa como um todo e ajuda na presença orgânica. Muitas empresas precisam dos dois. Escrevemos um artigo sobre isso no blog." },
       { q: "Vocês fazem os textos?", a: "Sim. Escrevemos os textos a partir de conversas com você, e tudo passa pela sua revisão antes da publicação." },
       { q: "Eu consigo atualizar o site depois?", a: "Quando o projeto inclui blog, portfólio ou áreas que mudam com frequência, conectamos o site a um painel de gerenciamento para que você publique sem mexer em código." },
       { q: "O site já sai otimizado para o Google?", a: "Sai com a base técnica de SEO bem feita: estrutura semântica, metadados, sitemap, dados estruturados e boa performance. Posicionamento orgânico depende também de conteúdo e tempo, e por isso não prometemos posições." },
     ],
-    relatedPosts: ["landing-page-ou-site-institucional", "como-aparecer-no-google-maps"],
+    relatedPosts: ["quanto-custa-criar-um-site-profissional", "landing-page-ou-site-institucional"],
     cta: {
       title: "Vamos desenvolver o site da sua empresa?",
       text: "Conte um pouco sobre o seu negócio e o que você precisa. Podemos conversar sobre as possibilidades para o seu projeto.",
@@ -151,7 +151,7 @@ export const services: Service[] = [
       { q: "Quantos posts por semana são necessários?", a: "Constância importa mais que volume. A frequência é definida pelo planejamento e pela capacidade de produção, sem sacrificar a qualidade." },
       { q: "Vocês respondem comentários e mensagens?", a: "Esse ponto é combinado em cada projeto. Em geral, recomendamos que o atendimento fique com a empresa, com nosso apoio na organização das respostas frequentes." },
     ],
-    relatedPosts: ["como-integrar-marketing-e-crm", "landing-page-ou-site-institucional"],
+    relatedPosts: ["planejamento-de-marketing-digital", "empresa-precisa-de-site-mesmo-com-instagram"],
     cta: {
       title: "Vamos planejar o conteúdo da sua marca?",
       text: "Mostre como sua empresa trabalha hoje nas redes e o que você gostaria de comunicar. Montamos uma proposta de planejamento e produção.",
@@ -178,7 +178,7 @@ export const services: Service[] = [
       { title: "Blog sem estratégia", text: "Artigos publicados sem pesquisa de palavras-chave e sem relação com os serviços." },
     ],
     included: [
-      { title: "Auditoria técnica", text: "Indexação, velocidade, estrutura de URLs, headings, metadados, dados estruturados e erros." },
+      { title: "Auditoria técnica", text: "Indexação, velocidade, estrutura de URLs, headings, metadados, dados estruturados e acesso dos buscadores e das ferramentas de IA." },
       { title: "SEO local", text: "Otimização do Perfil da Empresa no Google, consistência de nome, endereço e telefone, e orientação sobre avaliações." },
       { title: "Pesquisa de palavras-chave", text: "Mapeamento por intenção de busca, para saber o que o cliente pesquisa em cada etapa." },
       { title: "Conteúdo", text: "Pautas, briefings e artigos escritos para responder dúvidas reais do público." },
@@ -202,15 +202,16 @@ export const services: Service[] = [
       { q: "Quanto tempo o SEO leva para dar resultado?", a: "Correções técnicas podem ter efeito mais rápido. Já o crescimento por conteúdo costuma ser gradual e depende da concorrência no segmento." },
       { q: "O que é o Perfil da Empresa no Google?", a: "É o cadastro gratuito que faz sua empresa aparecer no Google Maps e no painel lateral das buscas. Para negócios locais, costuma ser uma das principais fontes de contato." },
       { q: "Meu site atual pode ser otimizado ou preciso de um novo?", a: "Depende da plataforma e da estrutura. Fazemos a auditoria primeiro e só recomendamos um novo site quando as limitações técnicas realmente impedem o trabalho." },
+      { q: "O SEO ajuda a empresa a aparecer no ChatGPT e nas respostas com IA do Google?", a: "Ajuda a criar as condições. Ferramentas como ChatGPT, Gemini, Perplexity e as respostas com IA do Google consultam páginas que conseguem acessar e entender. Por isso cuidamos do acesso dos rastreadores, dos dados estruturados e de conteúdos que respondem perguntas reais. Nenhuma agência consegue garantir que uma IA cite ou recomende uma empresa." },
     ],
-    relatedPosts: ["como-aparecer-no-google-maps", "landing-page-ou-site-institucional"],
+    relatedPosts: ["seo-para-pequenas-empresas", "otimizar-perfil-da-empresa-no-google"],
     cta: {
       title: "Sua empresa aparece para quem procura pelos seus serviços?",
       text: "Envie o endereço do seu site e conte em quais regiões você atende. Fazemos uma leitura inicial da sua presença orgânica.",
       whatsappMessage: "Olá, Unaro! Quero conversar sobre SEO e presença da minha empresa no Google.",
     },
-    seoTitle: "SEO e SEO local em Curitiba | Perfil da Empresa no Google | Unaro",
-    seoDescription: "Auditoria técnica, SEO local, otimização do Perfil da Empresa no Google e estratégia de conteúdo para empresas que querem ser encontradas.",
+    seoTitle: "SEO em Curitiba | SEO local, Google e busca por IA | Unaro",
+    seoDescription: "Auditoria técnica, SEO local, Perfil da Empresa no Google, conteúdo e preparação do site para buscas com inteligência artificial, sem promessas de posição.",
   },
   {
     slug: "crm-e-relacionamento",
@@ -252,7 +253,7 @@ export const services: Service[] = [
       { q: "Dá para integrar o WhatsApp ao CRM?", a: "Na maioria das ferramentas, sim. A forma de integração varia, e avaliamos a melhor opção para o seu caso." },
       { q: "Minha empresa é pequena. Faz sentido ter CRM?", a: "Faz, desde que seja simples. Mesmo equipes de uma ou duas pessoas ganham ao ter o histórico dos contatos organizado e lembretes de retorno." },
     ],
-    relatedPosts: ["como-integrar-marketing-e-crm", "antes-de-contratar-agencia-de-trafego-pago"],
+    relatedPosts: ["como-integrar-marketing-e-crm", "anuncios-nao-geram-contatos"],
     cta: {
       title: "Quantas oportunidades sua empresa perde depois do primeiro contato?",
       text: "Conte como sua equipe recebe e acompanha os contatos hoje. Ajudamos a organizar o processo.",
@@ -293,14 +294,14 @@ export const services: Service[] = [
     differentials: [
       "Consultoria feita por quem executa campanhas, conteúdo e sites no dia a dia.",
       "Recomendações priorizadas pela relação entre esforço e impacto esperado.",
-      "Método ROD como estrutura do planejamento: reconhecimento, orientação e desejo.",
+      "Método ROD como estrutura do planejamento, com Reconhecimento, Orientação e Desejo.",
     ],
     faq: [
       { q: "A consultoria inclui a execução?", a: "Pode incluir ou não. Alguns clientes contratam só o diagnóstico e o plano. Outros preferem que a Unaro também execute parte das ações." },
       { q: "Quanto tempo dura uma consultoria?", a: "O diagnóstico e o plano têm duração definida no início. O acompanhamento pode ser mensal, pelo período que fizer sentido para a empresa." },
       { q: "Vocês trabalham com a minha equipe interna?", a: "Sim. Em muitos casos, o papel da consultoria é justamente organizar e orientar a equipe que já existe." },
     ],
-    relatedPosts: ["antes-de-contratar-agencia-de-trafego-pago", "como-integrar-marketing-e-crm"],
+    relatedPosts: ["planejamento-de-marketing-digital", "indicadores-de-marketing-digital"],
     cta: {
       title: "Precisa de uma visão de conjunto sobre o marketing da sua empresa?",
       text: "Conte o momento da empresa e o que já está sendo feito. Avaliamos se um diagnóstico faz sentido para você.",

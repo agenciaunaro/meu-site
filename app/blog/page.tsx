@@ -3,6 +3,9 @@ import { getPosts, getCategories } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
 import { toSearchable } from "@/lib/blog";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, itemList, blogNode } from "@/lib/schema";
+
 import { Eyebrow } from "@/components/Button";
 import { PostCard } from "@/components/PostCard";
 import { BlogExplorer } from "@/components/BlogExplorer";
@@ -22,6 +25,7 @@ export default async function BlogPage() {
     <>
       <section className="container-x pb-12 pt-36 sm:pt-44">
         <Breadcrumbs items={[{ href: "/blog", label: "Blog" }]} />
+        <JsonLd data={graph(webPage({ path: "/blog", type: "CollectionPage", name: "Insights Unaro", description: "Blog da Unaro sobre marketing, tráfego pago, sites, SEO, CRM e estratégia para empresas." }), blogNode(), itemList("/blog", posts.map((p) => `/blog/${p.slug}`)))} />
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8"><Eyebrow className="text-ash">Blog</Eyebrow><h1 className="t-display mt-6">Insights <span className="serif-accent">Unaro</span>.</h1></div>
           <p className="t-lead text-ash lg:col-span-4">Conteúdos sobre marketing, comportamento de consumo, tecnologia e estratégias para empresas que querem entender melhor o ambiente digital.</p>

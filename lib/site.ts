@@ -30,10 +30,18 @@ export const site = {
     google: "https://share.google/d3hvlVCldzH8S8EMF", // Perfil da Empresa no Google
   },
   founder: {
-    name: "Rodrigo",
-    role: "Fundador da Unaro",
+    name: "Rodrigo Borges",
+    role: "Fundador e CEO da Unaro",
+    // Perfis pessoais oficiais (LinkedIn, Instagram). Preencher só com URLs confirmadas.
+    sameAs: ["https://www.linkedin.com/in/rodrigo-borges-silva/"] as string[],
   },
 };
+
+/** Data da última revisão real das páginas fixas (atualizar ao mudar textos de serviços, sobre, contato). Usada no sitemap. */
+export const siteUpdatedAt = "2026-12-02";
+
+/** Categorias do blog só entram no Google a partir deste número de artigos (evita páginas finas). */
+export const minPostsToIndexCategory = 3;
 
 export type WaContext = { text: string };
 

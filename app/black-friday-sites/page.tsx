@@ -67,6 +67,9 @@ export default function BlackFridaySites() {
 
   return (
     <div className="bg-paper">
+      {/* Garante a página sem o cabeçalho, o rodapé e o WhatsApp flutuante do site institucional,
+          mesmo que app/layout.tsx não esteja com o SiteChrome atualizado. */}
+      <style>{`body>header,[data-site-footer],[data-wa-float]{display:none!important}`}</style>
       <CampanhaHeader wa={waCampanha} />
 
       {/* HERO */}

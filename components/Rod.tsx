@@ -32,7 +32,7 @@ export function Rod({ n, headingId = "rod-titulo" }: { n?: string; headingId?: s
           <h2 id={headingId} className="t-h2 mt-6 max-w-[14ch]">ROD. A estrutura por trás do <span className="serif-accent">resultado</span>.</h2>
         </div>
         <div className="space-y-4 text-[1.05rem] leading-relaxed text-smoke lg:col-span-5 lg:col-start-8">
-          <p>Antes de investir em campanhas, precisamos entender o negócio, definir uma direção e construir uma comunicação que faça sentido para quem realmente importa.</p>
+          <p>Antes de vender, uma marca precisa ser reconhecida, compreendida e desejada. Os dados acompanham as três etapas e orientam cada decisão.</p>
           <p className="text-paper/85">O método ROD organiza essa forma de pensar e executar o marketing.</p>
         </div>
       </div>

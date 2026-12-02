@@ -11,6 +11,7 @@ import { categories, posts } from "../content/posts";
 import { projects } from "../content/projects";
 import { services } from "../content/services";
 import type { Block } from "../lib/types";
+import { people } from "../content/people";
 
 const SITE = (process.env.SITE_URL || "https://www.agenciaunaro.com.br").replace(/\/$/, "");
 let k = 0;
@@ -51,6 +52,14 @@ const img = (src: string, alt: string) => ({ _type: "image", _sanityAsset: `imag
 
 const docs: object[] = [];
 docs.push({ _id: "author-equipe-unaro", _type: "author", name: "Equipe Unaro" });
+for (const p of people) docs.push({
+  _id: `author-${p.slug}`, _type: "author", name: p.name, slug: { _type: "slug", current: p.slug }, fullName: p.fullName, role: p.role, headline: p.headline,
+  ...(p.image ? { photo: img(p.image, p.imageAlt || p.name) } : {}),
+  shortBio: p.shortBio.withExperience, shortBioWithoutExperience: p.shortBio.withoutExperience, experience: p.experience, intro: p.intro,
+  career: p.career.map((c) => ({ _key: key(), ...c })), education: p.education.map((e) => ({ _key: key(), ...e })),
+  indicators: p.indicators.map((i) => ({ _key: key(), ...i })), expertise: p.expertise, platforms: p.platforms,
+  segments: p.segments.map((s) => ({ _key: key(), ...s })), rodRole: p.rodRole, appearances: p.appearances.map((a) => ({ _key: key(), ...a })), sameAs: p.sameAs,
+});
 for (const c of categories) docs.push({ _id: `category-${c.slug}`, _type: "category", title: c.title, slug: { _type: "slug", current: c.slug }, description: c.description });
 for (const s of services) docs.push({ _id: `service-${s.slug}`, _type: "service", title: s.title, slug: { _type: "slug", current: s.slug }, homeSummary: s.homeSummary, intro: s.intro, faq: s.faq.map((f) => ({ _key: key(), ...f })), whatsappMessage: s.cta.whatsappMessage, seo: { title: s.seoTitle, description: s.seoDescription } });
 for (const p of posts) docs.push({
@@ -62,6 +71,8 @@ for (const p of posts) docs.push({
   related: (p.related || []).map((r) => ({ _type: "reference", _ref: `post-${r}`, _key: key() })),
   serviceCta: { _type: "reference", _ref: `service-${p.serviceCta}` },
   seo: { title: p.seoTitle, description: p.seoDescription },
+  // Artigos atuais: publicados, mas ainda sem a validação do fundador
+  editorial: { status: "revisao-fundador", founderValidated: false, founderInput: "Ler, validar e, se for o caso, acrescentar experiência própria antes de assinar." },
 });
 for (const p of projects.filter((x) => !x.demo)) docs.push({
   _id: `project-${p.slug}`, _type: "project", client: p.client, slug: { _type: "slug", current: p.slug }, segment: p.segment, location: p.location,

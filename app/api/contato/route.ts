@@ -33,6 +33,10 @@ export async function POST(req: Request) {
     consentimento: true,
     recebido_em: new Date().toISOString(),
     origem: "site",
+    // Origem da visita (ex.: google / organico, chatgpt / ia), sem identificar o visitante
+    canal_origem: String(body.traffic_source || "").slice(0, 60),
+    canal_meio: String(body.traffic_medium || "").slice(0, 30),
+    pagina_de_entrada: String(body.landing_page || "").slice(0, 200),
   };
   try {
     const r = await fetch(webhook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

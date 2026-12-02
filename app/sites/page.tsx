@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { getSiteProjects } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, itemList } from "@/lib/schema";
+
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Eyebrow, Button } from "@/components/Button";
 import { SiteCard } from "@/components/ProjectCard";
@@ -8,11 +11,16 @@ import { DemoNotice } from "@/components/DemoBadge";
 import { Reveal } from "@/components/Reveal";
 import { waLink } from "@/lib/site";
 
-export const metadata: Metadata = buildMetadata({
-  title: "Sites desenvolvidos pela Unaro | Portfólio de sites e landing pages",
-  description: "Conheça sites institucionais e landing pages desenvolvidos pela Unaro para empresas de diferentes segmentos, com versões desktop e mobile.",
-  path: "/sites",
-});
+// Enquanto não houver site real publicado, a página fica fora do índice (evita página vazia no Google)
+export async function generateMetadata(): Promise<Metadata> {
+  const real = (await getSiteProjects()).filter((p) => !p.demo);
+  return buildMetadata({
+    title: "Sites desenvolvidos pela Unaro | Portfólio de sites e landing pages",
+    description: "Conheça sites institucionais e landing pages desenvolvidos pela Unaro para empresas de diferentes segmentos, com versões desktop e mobile.",
+    path: "/sites",
+    noindex: real.length === 0,
+  });
+}
 export const revalidate = 300;
 
 export default async function SitesPage() {
@@ -22,6 +30,7 @@ export default async function SitesPage() {
     <>
       <section className="container-x pb-16 pt-36 sm:pt-44">
         <Breadcrumbs items={[{ href: "/projetos", label: "Projetos" }, { href: "/sites", label: "Sites desenvolvidos" }]} />
+        <JsonLd data={graph(webPage({ path: "/sites", type: "CollectionPage", name: "Sites desenvolvidos pela Unaro", description: "Sites institucionais e landing pages desenvolvidos pela Unaro." }), itemList("/sites", sites.filter((p) => !p.demo).map((p) => `/sites/${p.slug}`)))} />
         <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8"><Eyebrow className="text-ash">Portfólio</Eyebrow><h1 className="t-display mt-6 max-w-[11ch]">Sites desenvolvidos pela <span className="serif-accent">Unaro</span>.</h1></div>
           <p className="t-lead text-ash lg:col-span-4">Conheça alguns dos projetos que desenvolvemos para empresas de diferentes segmentos. Cada site é pensado de acordo com a identidade da marca, suas necessidades e a experiência que deseja oferecer aos clientes.</p>

@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 import { services, getService } from "@/content/services";
 import { getPosts, getCategories, getProjects } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
-import { waLink, absoluteUrl, site } from "@/lib/site";
+import { waLink } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Button, Eyebrow } from "@/components/Button";
 import { Reveal } from "@/components/Reveal";
@@ -13,6 +13,7 @@ import { PostCard } from "@/components/PostCard";
 import { SiteCard } from "@/components/ProjectCard";
 import { ContactSection } from "@/components/sections";
 import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, serviceNode, serviceId, faqNode, ids } from "@/lib/schema";
 import { Faq } from "@/components/Faq";
 
 export const dynamicParams = false;
@@ -170,10 +171,11 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
 
       <ContactSection title="Vamos conversar sobre sua empresa?" defaultService={s.title} />
 
-      <JsonLd data={[
-        { "@context": "https://schema.org", "@type": "Service", name: s.title, description: s.seoDescription, url: absoluteUrl(`/servicos/${s.slug}`), areaServed: "Curitiba e região", provider: { "@id": absoluteUrl("/#organizacao"), name: site.name } },
-        { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: s.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
-      ]} />
+      <JsonLd data={graph(
+        webPage({ path: `/servicos/${s.slug}`, name: s.seoTitle, description: s.seoDescription, mainEntity: serviceId(s.slug), about: [serviceId(s.slug), ids.org] }),
+        serviceNode(s),
+        s.faq.length > 0 && faqNode(`/servicos/${s.slug}`, s.faq),
+      )} />
     </>
   );
 }
