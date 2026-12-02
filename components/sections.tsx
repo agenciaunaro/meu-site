@@ -6,6 +6,7 @@ import { Reveal } from "./Reveal";
 import { ContactForm } from "./ContactForm";
 import { services } from "@/content/services";
 import { site, waLink, hasWhatsapp } from "@/lib/site";
+import { published } from "@/lib/publishing";
 
 /* Lista editorial de serviços: linhas grandes, resumo ao lado */
 export function ServicesIndex() {
@@ -51,6 +52,7 @@ export function Founder() {
             <p>À frente da agência está {site.founder.name}, que acompanha de perto o planejamento, a produção de conteúdo, as campanhas de tráfego pago e o relacionamento com cada cliente. Quem contrata a Unaro fala diretamente com quem pensa e executa a estratégia.</p>
             <p>Hoje a agência atende empresas de segmentos como mercado imobiliário, concessionárias, e-commerce de moda e prestadores de serviços, sempre com o mesmo cuidado de entender a realidade de cada negócio antes de propor qualquer ação.</p>
           </div>
+          {published.authorPage && <p className="mt-6"><Link href="/autor/rodrigo-borges" className="link-u text-[1rem] font-medium">Conheça a trajetória de {site.founder.name.split(" ")[0]}</Link></p>}
           {/* Campos editáveis: preencher com informações confirmadas (formação, ano de fundação, experiências anteriores) */}
           <dl className="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-3">
             {[["Base", "Curitiba, PR"], ["Atuação", "Estratégia, conteúdo, mídia paga e sites"], ["Atendimento", "Direto com quem executa"]].map(([k, v]) => (

@@ -3,9 +3,12 @@ import { Logo } from "./Logo";
 import { SocialIcons } from "./SocialIcons";
 import { CookiePrefsButton } from "./CookieConsent";
 import { site, waLink, hasWhatsapp } from "@/lib/site";
+import { published } from "@/lib/publishing";
 
 const navLinks = [
   { href: "/sobre", label: "Sobre a Unaro" },
+  ...(published.rodPage ? [{ href: "/metodo-rod", label: "Método ROD" }] : []),
+  ...(published.authorPage ? [{ href: "/autor/rodrigo-borges", label: "Rodrigo Borges, fundador" }] : []),
   { href: "/servicos", label: "Serviços" },
   { href: "/projetos", label: "Projetos" },
   { href: "/sites", label: "Sites desenvolvidos" },

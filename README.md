@@ -60,3 +60,20 @@ npm run build:preview        # versão estática em out/ para apresentação
 - Cada artigo tem title e description próprios, palavra-chave principal (hipótese editorial, sem volume de busca validado), FAQ com dados estruturados FAQPage, referências e links internos no formato `[texto](/blog/slug)`.
 - Capas em `public/images/blog/` (composições gráficas próprias, sem imagens de terceiros).
 - **CMS:** o Sanity ainda não está conectado. Para cadastrar todo o conteúdo no painel: `SITE_URL=https://seu-dominio npm run export:sanity` e depois `cd studio && npx sanity dataset import seed/conteudo.ndjson production`. Com o CMS ativo, o site passa a ler os artigos de lá (rascunhos, publicação e edição pelo painel).
+
+## SEO, GEO e crescimento orgânico
+
+Documentação completa em `docs/SEO-GEO-AUDITORIA.md`, `docs/CALENDARIO-EDITORIAL-90-DIAS.md` e `docs/AUTORIDADE-E-ROADMAP-180-DIAS.md`.
+
+- Dados estruturados com `@id` em `lib/schema.ts` (empresa, fundador, Método ROD, serviços, artigos e cases).
+- Política de rastreadores de busca e de IA em `lib/crawlers.ts`. O treinamento de modelos fica bloqueado; para liberar o Gemini, use `ALLOW_GEMINI_GROUNDING=1`.
+- Origem das visitas (orgânico, IA, social) em `lib/attribution.ts`, enviada ao GTM e ao CRM.
+- Redirecionamentos de URLs antigas em `content/redirects.ts`.
+- Comandos:
+  - `npm run seo:check`: verificação de SEO antes de publicar.
+  - `npm run organic:report`: relatório do Search Console e do GA4 (precisa de conta de serviço).
+  - `npm run lint` e `npm run typecheck`.
+- No Sanity:
+  - Grupo "SEO e GEO" em cada conteúdo.
+  - Painéis "SEO e GEO" e "AI Visibility".
+  - Menu "Crescimento orgânico" com os testes de visibilidade em IA.

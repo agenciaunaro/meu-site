@@ -10,7 +10,7 @@ import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { JsonLd } from "@/components/JsonLd";
 import { site, gtmId } from "@/lib/site";
 import { consentDefaultScript } from "@/lib/consent";
-import { organizationLd } from "@/lib/seo";
+import { siteGraph } from "@/lib/schema";
 
 const grotesk = localFont({ src: "./fonts/space-grotesk-latin-wght-normal.woff2", variable: "--font-grotesk", weight: "300 700", display: "swap" });
 const inter = localFont({ src: "./fonts/inter-latin-wght-normal.woff2", variable: "--font-inter", weight: "100 900", display: "swap" });
@@ -28,6 +28,14 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   formatDetection: { telephone: false },
+  authors: [{ name: site.founder.name, url: "/sobre" }],
+  creator: site.name,
+  publisher: site.name,
+  // Verificação de propriedade (opcional: o Search Console também pode ser verificado por DNS)
+  verification: {
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION } } : {}),
+  },
 };
 
 export const viewport: Viewport = { themeColor: "#101010", width: "device-width", initialScale: 1 };
@@ -50,7 +58,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="conteudo">{children}</main>
         <Footer />
         <WhatsAppFloat />
-        <JsonLd data={organizationLd()} />
+        <JsonLd data={siteGraph()} />
         <CookieConsent />
         <EventBridge />
       </body>

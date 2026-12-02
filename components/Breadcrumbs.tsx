@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { JsonLd } from "./JsonLd";
 import { absoluteUrl } from "@/lib/site";
+import { breadcrumbId } from "@/lib/schema";
 
 export function Breadcrumbs({ items, dark = false }: { items: { href: string; label: string }[]; dark?: boolean }) {
   const all = [{ href: "/", label: "Início" }, ...items];
@@ -16,7 +17,7 @@ export function Breadcrumbs({ items, dark = false }: { items: { href: string; la
           ))}
         </ol>
       </nav>
-      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: all.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, item: absoluteUrl(it.href) })) }} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", "@id": breadcrumbId(all[all.length - 1].href), itemListElement: all.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.label, item: absoluteUrl(it.href) })) }} />
     </>
   );
 }

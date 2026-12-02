@@ -3,6 +3,9 @@ import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { Eyebrow, Button } from "@/components/Button";
 import { ContactForm } from "@/components/ContactForm";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, ids } from "@/lib/schema";
+
 import { site, waLink, hasWhatsapp, socialLinks } from "@/lib/site";
 
 export const metadata: Metadata = buildMetadata({
@@ -18,6 +21,7 @@ export default function ContatoPage() {
     <>
       <section className="container-x pb-24 pt-36 sm:pt-44">
         <Breadcrumbs items={[{ href: "/contato", label: "Contato" }]} />
+        <JsonLd data={graph(webPage({ path: "/contato", type: "ContactPage", name: "Contato | Fale com a Unaro", description: "Canais de contato da Unaro: formulário, WhatsApp e endereço no Centro de Curitiba.", mainEntity: ids.org }))} />
         <div className="mt-10 grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <Eyebrow className="text-ash">Contato</Eyebrow>

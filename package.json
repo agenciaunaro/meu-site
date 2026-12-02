@@ -6,9 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
+    "lint": "eslint .",
     "build:preview": "node scripts/build-preview.mjs",
-    "export:sanity": "tsx scripts/export-sanity.ts"
+    "export:sanity": "tsx scripts/export-sanity.ts",
+    "typecheck": "tsc --noEmit",
+    "seo:check": "tsx scripts/seo-check.ts",
+    "organic:report": "tsx scripts/organic-report.ts"
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.2.0",
@@ -25,6 +28,8 @@
     "@types/node": "^22.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.4.6",
     "tailwindcss": "^4.1.0",
     "tsx": "^4.23.15",
     "typescript": "^5.6.0"

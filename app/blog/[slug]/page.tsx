@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getPosts, getPostBySlug, getCategories } from "@/lib/cms";
+import { getPosts, getPostBySlug, getCategories, getPersonByName } from "@/lib/cms";
+import { AuthorInline, AuthorBox } from "@/components/Author";
 import { readingTime } from "@/content/posts";
 import { getService } from "@/content/services";
 import { buildMetadata } from "@/lib/seo";
-import { absoluteUrl, site, waLink } from "@/lib/site";
+import { absoluteUrl, waLink } from "@/lib/site";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ArticleBody } from "@/components/ArticleBody";
 import { PostCard } from "@/components/PostCard";
 import { Share } from "@/components/Share";
 import { Button } from "@/components/Button";
 import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, articleId, serviceId, faqNode, authorRef, blogNode, ids } from "@/lib/schema";
 import { Faq } from "@/components/Faq";
 import { plain } from "@/components/InlineText";
 
@@ -24,7 +26,13 @@ const fmt = (d: string) => new Date(d + (d.length === 10 ? "T12:00:00" : "")).to
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const p = await getPostBySlug((await params).slug);
   if (!p) return {};
-  return buildMetadata({ title: p.seoTitle || p.title, description: p.seoDescription || p.excerpt, path: `/blog/${p.slug}`, image: p.cover.src, type: "article", publishedTime: p.publishedAt, modifiedTime: p.updatedAt || p.publishedAt });
+  return buildMetadata({ title: p.seoTitle || p.title, description: p.seoDescription || p.excerpt, path: `/blog/${p.slug}`, image: p.ogImage || p.cover.src, type: "article", publishedTime: p.publishedAt, modifiedTime: p.updatedAt || p.publishedAt, canonical: p.canonical, noindex: p.noindex, section: (await getCategories()).find((c) => c.slug === p.category)?.title, tags: p.keyword ? [p.keyword, ...(p.relatedTerms || [])] : undefined });
+}
+
+/** Contagem de palavras do corpo do artigo (para os dados estruturados). */
+function wordCount(post: { body: { type: string; text?: string; items?: string[]; rows?: string[][] }[] }) {
+  const t = post.body.map((b) => [b.text, ...(b.items || []), ...((b.rows || []).flat())].filter(Boolean).join(" ")).join(" ");
+  return plain(t).split(/\s+/).filter(Boolean).length;
 }
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -37,6 +45,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     .filter((p, i, arr) => p && p.slug !== slug && arr.findIndex((x) => x?.slug === p.slug) === i).slice(0, 3) as typeof all;
   const fill = related.length < 3 ? all.filter((p) => p.slug !== slug && !related.includes(p)).slice(0, 3 - related.length) : [];
   const service = getService(post.serviceCta);
+  const person = await getPersonByName(post.author);
   const url = absoluteUrl(`/blog/${post.slug}`);
 
   const ServiceCta = service ? (
@@ -60,7 +69,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <h1 className="mt-6 font-display text-[clamp(2.3rem,1.5rem+3.4vw,4.6rem)] font-medium leading-[1.02] tracking-[-0.04em] text-balance">{post.title}</h1>
           <p className="t-lead mx-auto mt-7 max-w-2xl text-ash">{post.subtitle}</p>
           <p className="mt-8 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.88rem] text-ash">
-            {post.author && <span>{post.author}</span>}<span aria-hidden>·</span>
+            {person ? <AuthorInline person={person} /> : post.author && <span>{post.author}</span>}<span aria-hidden>·</span>
             <time dateTime={post.publishedAt}>{fmt(post.publishedAt)}</time><span aria-hidden>·</span>
             <span>{readingTime(post)} min de leitura</span>
             {post.updatedAt && post.updatedAt.slice(0, 10) !== post.publishedAt && <><span aria-hidden>·</span><span>Atualizado em <time dateTime={post.updatedAt}>{fmt(post.updatedAt.slice(0, 10))}</time></span></>}
@@ -107,6 +116,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               </ul>
             </aside>
           )}
+          {person && <AuthorBox person={person} reviewer={post.reviewer} />}
           <div className="mt-16 border-t border-line pt-8"><Share url={url} title={post.title} /></div>
         </div>
       </div>
@@ -121,16 +131,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
-      <JsonLd data={{
-        "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.seoDescription || post.excerpt,
-        image: absoluteUrl(post.cover.src), datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt,
-        author: { "@type": "Organization", name: post.author || site.name }, publisher: { "@id": absoluteUrl("/#organizacao"), name: site.name },
-        mainEntityOfPage: url, articleSection: cat?.title, inLanguage: "pt-BR",
-        ...(post.keyword ? { keywords: [post.keyword, ...(post.relatedTerms || [])].join(", ") } : {}),
-      }} />
-      {post.faq && post.faq.length > 0 && (
-        <JsonLd data={{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: post.faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: plain(f.a) } })) }} />
-      )}
+      <JsonLd data={graph(
+        webPage({ path: `/blog/${post.slug}`, name: post.seoTitle || post.title, description: post.seoDescription || post.excerpt, image: post.cover.src, datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt, mainEntity: articleId(post.slug), about: service ? [serviceId(service.slug)] : [ids.org], reviewedBy: post.reviewer ? authorRef(post.reviewer)["@id"] : undefined }),
+        {
+          "@type": "BlogPosting", "@id": articleId(post.slug), headline: post.title, description: post.seoDescription || post.excerpt,
+          image: { "@type": "ImageObject", url: absoluteUrl(post.cover.src), caption: post.cover.alt },
+          datePublished: post.publishedAt, dateModified: post.updatedAt || post.publishedAt,
+          author: authorRef(post.author), publisher: { "@id": ids.org },
+          mainEntityOfPage: { "@id": `${url}#webpage` }, isPartOf: blogNode(),
+          articleSection: cat?.title, inLanguage: "pt-BR", wordCount: wordCount(post),
+          ...(service ? { about: { "@id": serviceId(service.slug) } } : {}),
+          ...(post.keyword ? { keywords: [post.keyword, ...(post.relatedTerms || [])].join(", ") } : {}),
+          ...(post.sources?.length ? { citation: post.sources.map((s) => ({ "@type": "CreativeWork", name: s.title, url: s.url })) } : {}),
+        },
+        post.faq && post.faq.length > 0 && faqNode(`/blog/${post.slug}`, post.faq.map((f) => ({ q: f.q, a: plain(f.a) }))),
+      )} />
     </article>
   );
 }

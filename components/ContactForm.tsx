@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowUpRight, Check } from "lucide-react";
 import { services } from "@/content/services";
 import { site } from "@/lib/site";
+import { sourceParams } from "@/lib/attribution";
 
 type Status = "idle" | "sending" | "sent" | "whatsapp" | "error" | "unconfigured";
 
@@ -33,12 +34,12 @@ export function ContactForm({ dark = false, defaultService = "" }: { dark?: bool
 
     let apiOk = false;
     try {
-      const res = await fetch("/api/contato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, page: location.pathname }) });
+      const res = await fetch("/api/contato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, page: location.pathname, ...sourceParams() }) });
       apiOk = res.ok;
     } catch { apiOk = false; }
 
     window.dataLayer = window.dataLayer || [];
-    window.dataLayer.push({ event: "form_submit", form_name: "contato", service: data.servico });
+    window.dataLayer.push({ event: "form_submit", form_name: "contato", service: data.servico, ...sourceParams() });
 
     if (site.whatsapp) {
       const msg = [

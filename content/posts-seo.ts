@@ -4,7 +4,7 @@ import type { Post } from "@/lib/types";
 export const postsSeo: Post[] = [
   {
     slug: "seo-para-pequenas-empresas",
-    title: "SEO para pequenas empresas: como conquistar visibilidade no Google",
+    title: "SEO para pequenas empresas e como ganhar visibilidade no Google",
     subtitle: "Pequenas empresas não precisam competir com grandes portais em tudo. Precisam ser a melhor resposta para as buscas certas.",
     excerpt: "SEO técnico, conteúdo, autoridade, intenção de busca e otimização de páginas. Um guia realista de SEO para pequenas empresas, com expectativas honestas.",
     category: "seo",
@@ -13,8 +13,8 @@ export const postsSeo: Post[] = [
     keyword: "SEO para pequenas empresas",
     relatedTerms: ["otimização de sites", "SEO local", "intenção de busca", "palavras-chave", "conteúdo para Google"],
     cover: { src: "/images/blog/seo-para-pequenas-empresas.webp", alt: "Composição gráfica com uma lupa circular sobre linhas de texto" },
-    seoTitle: "SEO para pequenas empresas: como ganhar visibilidade no Google",
-    seoDescription: "Guia de SEO para pequenas empresas: intenção de busca, SEO técnico, conteúdo, autoridade, otimização de páginas e expectativas realistas.",
+    seoTitle: "SEO para pequenas empresas aparecerem no Google",
+    seoDescription: "Guia de SEO para pequenas empresas com intenção de busca, SEO técnico, conteúdo, autoridade, otimização de páginas e expectativas realistas.",
     related: ["como-melhorar-posicionamento-no-google", "otimizar-perfil-da-empresa-no-google", "como-aparecer-no-google-maps"],
     serviceCta: "seo-e-presenca-organica",
     faq: [
@@ -23,8 +23,8 @@ export const postsSeo: Post[] = [
       { q: "Preciso publicar no blog toda semana?", a: "Constância ajuda, mas qualidade importa mais. Poucos conteúdos realmente úteis, ligados aos serviços da empresa, costumam valer mais do que muitos textos superficiais." },
     ],
     sources: [
-      { title: "Google Search Central: guia de SEO para iniciantes", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=pt-br" },
-      { title: "Google Search Central: criação de conteúdo útil e confiável", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=pt-br" },
+      { title: "Google Search Central, guia de SEO para iniciantes", url: "https://developers.google.com/search/docs/fundamentals/seo-starter-guide?hl=pt-br" },
+      { title: "Google Search Central, criação de conteúdo útil e confiável", url: "https://developers.google.com/search/docs/fundamentals/creating-helpful-content?hl=pt-br" },
     ],
     body: [
       { type: "p", text: "Quando uma pequena empresa pensa em SEO, é comum imaginar uma disputa impossível com grandes portais e marcas nacionais. Essa disputa realmente existe para termos muito genéricos. Mas a maior parte das buscas que geram clientes para um negócio local ou especializado é bem mais específica, e é nelas que uma empresa menor tem chances reais de aparecer." },
@@ -39,7 +39,7 @@ export const postsSeo: Post[] = [
       { type: "p", text: "Esse é um dos ajustes com mais impacto para pequenas empresas. Muitos sites listam todos os serviços em uma única página, com um parágrafo para cada. Para o Google, fica difícil entender que a empresa é especialista em cada um deles." },
       { type: "p", text: "Uma página dedicada a cada serviço, com explicação do que é, para quem é indicado, como funciona, perguntas frequentes e chamada para contato, tem muito mais chances de aparecer quando alguém pesquisa aquele serviço. E ainda ajuda o visitante, que encontra exatamente o que procurava." },
       { type: "h2", id: "conteudo", text: "Conteúdo útil, escrito por quem entende do assunto" },
-      { type: "p", text: "O Google publica orientações sobre conteúdo útil e confiável, e a ideia central é simples: escrever para pessoas, com experiência real no tema, e não para manipular rankings. Para uma pequena empresa, isso é uma vantagem. Quem atende clientes todos os dias sabe quais dúvidas aparecem, quais erros são comuns e quais detalhes fazem diferença." },
+      { type: "p", text: "O Google publica orientações sobre conteúdo útil e confiável, e a ideia central é simples. Escrever para pessoas, com experiência real no tema, e não para manipular rankings. Para uma pequena empresa, isso é uma vantagem. Quem atende clientes todos os dias sabe quais dúvidas aparecem, quais erros são comuns e quais detalhes fazem diferença." },
       { type: "p", text: "Transformar essas dúvidas em artigos bem escritos atrai pessoas que estão pesquisando o assunto e mostra conhecimento. O cuidado é evitar textos genéricos, escritos só para repetir palavras-chave. Eles dificilmente se destacam e não convencem quem lê." },
       { type: "h2", id: "autoridade", text: "Reputação também conta" },
       { type: "p", text: "Menções e links de outros sites, avaliações de clientes e presença consistente em diretórios e redes sociais ajudam o Google a entender que a empresa é real e relevante. Para negócios locais, o Perfil da Empresa no Google tem papel central. Explicamos como cuidar dele em [como otimizar o Perfil da Empresa no Google](/blog/otimizar-perfil-da-empresa-no-google) e em [como aparecer no Google Maps](/blog/como-aparecer-no-google-maps)." },
@@ -65,7 +65,7 @@ export const postsSeo: Post[] = [
     relatedTerms: ["Google Search Console", "Core Web Vitals", "links internos", "otimização on-page", "atualização de conteúdo"],
     cover: { src: "/images/blog/como-melhorar-posicionamento-no-google.webp", alt: "Composição gráfica com uma lista de linhas horizontais em que uma delas se destaca e sobe" },
     seoTitle: "Como melhorar o posicionamento do seu site no Google",
-    seoDescription: "Roteiro prático para melhorar o posicionamento no Google: Search Console, velocidade, Core Web Vitals, arquitetura, links internos e atualização de conteúdo.",
+    seoDescription: "Roteiro prático para melhorar o posicionamento no Google com Search Console, velocidade, Core Web Vitals, arquitetura, links internos e atualização de conteúdo.",
     related: ["seo-para-pequenas-empresas", "otimizar-perfil-da-empresa-no-google", "quanto-custa-criar-um-site-profissional"],
     serviceCta: "seo-e-presenca-organica",
     faq: [
@@ -74,8 +74,8 @@ export const postsSeo: Post[] = [
       { q: "Devo apagar artigos antigos que não têm visitas?", a: "Nem sempre. Muitas vezes vale atualizar, unir conteúdos parecidos em uma página mais completa ou redirecionar para uma página relacionada. Apagar sem critério pode gerar páginas de erro e perder links existentes." },
     ],
     sources: [
-      { title: "web.dev: Core Web Vitals", url: "https://web.dev/vitals/?hl=pt-br" },
-      { title: "Google Search Central: Core Web Vitals e resultados da Pesquisa", url: "https://developers.google.com/search/docs/appearance/core-web-vitals" },
+      { title: "web.dev, Core Web Vitals", url: "https://web.dev/vitals/?hl=pt-br" },
+      { title: "Google Search Central, Core Web Vitals e resultados da Pesquisa", url: "https://developers.google.com/search/docs/appearance/core-web-vitals" },
       { title: "Google Search Console", url: "https://search.google.com/search-console" },
     ],
     body: [
@@ -109,7 +109,7 @@ export const postsSeo: Post[] = [
   },
   {
     slug: "otimizar-perfil-da-empresa-no-google",
-    title: "Google Meu Negócio: como otimizar o perfil da sua empresa",
+    title: "Como otimizar o Perfil da Empresa no Google, o antigo Google Meu Negócio",
     subtitle: "O antigo Google Meu Negócio agora se chama Perfil da Empresa no Google. Veja como preencher, manter e usar cada recurso do perfil.",
     excerpt: "Categorias, descrição, fotos, avaliações, serviços, produtos, horários e atributos. Um guia para otimizar o Perfil da Empresa no Google, o antigo Google Meu Negócio.",
     category: "seo",
@@ -118,8 +118,8 @@ export const postsSeo: Post[] = [
     keyword: "otimizar Perfil da Empresa no Google",
     relatedTerms: ["Google Meu Negócio", "Google Business Profile", "SEO local", "avaliações no Google", "ficha da empresa"],
     cover: { src: "/images/blog/otimizar-perfil-da-empresa-no-google.webp", alt: "Composição gráfica com um cartão de perfil, um marcador de localização e linhas de informação" },
-    seoTitle: "Google Meu Negócio: como otimizar o Perfil da Empresa no Google",
-    seoDescription: "Como otimizar o Perfil da Empresa no Google (antigo Google Meu Negócio): categorias, descrição, fotos, avaliações, serviços, produtos e boas práticas.",
+    seoTitle: "Como otimizar o Google Meu Negócio da sua empresa",
+    seoDescription: "Como otimizar o Perfil da Empresa no Google, antigo Google Meu Negócio, com categorias, descrição, fotos, avaliações, serviços, produtos e boas práticas.",
     related: ["como-aparecer-no-google-maps", "seo-para-pequenas-empresas", "como-melhorar-posicionamento-no-google"],
     serviceCta: "seo-e-presenca-organica",
     faq: [
@@ -129,11 +129,11 @@ export const postsSeo: Post[] = [
       { q: "Uma agência pode gerenciar o perfil da minha empresa?", a: "Pode, com acesso de administrador concedido pelo proprietário. O recomendado é que a empresa continue como proprietária do perfil." },
     ],
     sources: [
-      { title: "Ajuda do Perfil da Empresa no Google: dicas para melhorar a classificação local", url: "https://support.google.com/business/answer/7091?hl=pt-BR" },
+      { title: "Ajuda do Perfil da Empresa no Google sobre como melhorar a classificação local", url: "https://support.google.com/business/answer/7091?hl=pt-BR" },
     ],
     body: [
       { type: "p", text: "Muita gente ainda procura por \"Google Meu Negócio\", e é compreensível. Esse foi o nome do serviço por anos. Hoje, o Google chama o recurso de Perfil da Empresa no Google. É a ficha que aparece na Pesquisa e no Maps com nome, endereço, horários, fotos, avaliações e botões para ligar, traçar rota ou visitar o site." },
-      { type: "p", text: "Em outro artigo, explicamos [como o Google decide quais empresas aparecem no Maps](/blog/como-aparecer-no-google-maps). Aqui o foco é outro: como preencher e manter cada parte do perfil para que ele represente bem a empresa e ajude o cliente a decidir. É um guia para quem já tem o perfil criado ou está prestes a criar." },
+      { type: "p", text: "Em outro artigo, explicamos [como o Google decide quais empresas aparecem no Maps](/blog/como-aparecer-no-google-maps). Aqui o foco é como preencher e manter cada parte do perfil para que ele represente bem a empresa e ajude o cliente a decidir. É um guia para quem já tem o perfil criado ou está prestes a criar." },
       { type: "h2", id: "verificacao", text: "Antes de tudo, o perfil precisa estar verificado" },
       { type: "p", text: "A verificação confirma ao Google que você representa a empresa. Sem ela, muitas edições não aparecem publicamente e o perfil tem menos chances de ser exibido. O Google indica, na própria central de ajuda, que verificar a empresa aumenta a probabilidade de ela aparecer nos resultados. O processo varia conforme o tipo de negócio e pode envolver vídeo, ligação, mensagem ou outros métodos." },
       { type: "p", text: "Também vale conferir quem tem acesso ao perfil. O ideal é que a empresa seja a proprietária e que agências ou colaboradores tenham acesso como administradores. Assim, ninguém perde o controle da ficha se uma parceria terminar." },
@@ -151,7 +151,7 @@ export const postsSeo: Post[] = [
       { type: "p", text: "Muitas empresas deixam essas seções em branco, e é uma oportunidade perdida. Cadastrar os serviços com descrições curtas, e os produtos com foto, nome e descrição, mostra ao cliente o que está disponível sem que ele precise sair da ficha. Use os mesmos nomes que aparecem no site e nas conversas com clientes." },
       { type: "h2", id: "fotos", text: "Fotos que ajudam a decidir" },
       { type: "p", text: "Fotos reais transmitem confiança. Inclua a fachada, como ela é vista da rua, o ambiente interno, a equipe trabalhando, produtos e resultados de serviços. Mantenha a galeria atualizada e evite imagens de banco, que não dizem nada sobre a empresa. Clientes também podem enviar fotos, e vale acompanhar o que está sendo publicado." },
-      { type: "h2", id: "avaliacoes", text: "Avaliações: pedir, responder e aprender" },
+      { type: "h2", id: "avaliacoes", text: "Como pedir, responder e aprender com as avaliações" },
       { type: "p", text: "Avaliações influenciam a decisão de quem está comparando empresas. A melhor forma de recebê-las é pedir, no momento certo, com um link direto. Depois de um atendimento bem feito, uma mensagem simples com o link costuma funcionar." },
       { type: "p", text: "Responda a todas. Agradeça as positivas de forma pessoal e trate as negativas com calma, reconhecendo o problema e explicando o que foi feito. Uma resposta bem escrita mostra cuidado e pode pesar mais do que a própria nota. Nunca ofereça brindes ou descontos em troca de avaliações, e não peça apenas avaliações positivas. As duas práticas violam as políticas do Google." },
       { type: "h2", id: "atualizacoes", text: "Atualizações e perguntas" },

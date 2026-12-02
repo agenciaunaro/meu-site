@@ -7,6 +7,7 @@ import { posts as localPosts, categories as localCategories } from "@/content/po
 import { projects as localProjects } from "@/content/projects";
 import { services as localServices } from "@/content/services";
 import type { Block, Category, Post, Project } from "./types";
+import { people as localPeople, type PersonProfile } from "@/content/people";
 import { showDemo } from "./site";
 
 const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
@@ -53,9 +54,11 @@ function ptToBlocks(pt: PT[] = []): Block[] {
 }
 
 const POST_FIELDS = `"slug": slug.current, title, subtitle, excerpt, "category": category->slug.current,
-  publishedAt, "updatedAt": _updatedAt, "author": author->name,
+  publishedAt, updatedAt, "author": coalesce(author->name, "Equipe Unaro"), "reviewer": reviewer->name,
   "cover": {"src": cover.asset->url, "alt": cover.alt}, "seoTitle": seo.title, "seoDescription": seo.description,
-  "related": related[]->slug.current, "serviceCta": serviceCta->slug.current, faq, sources, keyword, relatedTerms, body`;
+  "canonical": seo.canonical, "noindex": seo.noindex, "ogImage": seo.ogImage.asset->url, "intent": seo.intent, "cluster": seo.cluster,
+  "related": related[]->slug.current, "serviceCta": coalesce(serviceCta->slug.current, seo.relatedServices[0]->slug.current),
+  faq, sources, "keyword": coalesce(seo.keyword, keyword), relatedTerms, body`;
 
 const PROJECT_FIELDS = `"slug": slug.current, client, segment, location, headline, types, siteType, services, summary, challenge, context, objective, solution,
   identity, features, results, url, featured, publishedAt,
@@ -83,7 +86,8 @@ export async function getCategories(): Promise<Category[]> {
 
 /* ---------- Projetos ---------- */
 export async function getProjects(): Promise<Project[]> {
-  if (!cmsEnabled) return showDemo ? localProjects : [];
+  // Cases reais sempre aparecem; projetos marcados como demonstrativos só com NEXT_PUBLIC_SHOW_DEMO diferente de 0
+  if (!cmsEnabled) return localProjects.filter((p) => showDemo || !p.demo);
   return groq<Project[]>(`*[_type=="project" && defined(slug.current) && !(_id in path("drafts.**"))] | order(coalesce(order, 999) asc, publishedAt desc){${PROJECT_FIELDS}}`, {}, ["project"]);
 }
 
@@ -98,4 +102,24 @@ export async function getProjectBySlug(slug: string) {
 /* ---------- Serviços (conteúdo base local; textos editáveis no CMS na fase 2) ---------- */
 export async function getServices() {
   return localServices;
+}
+
+/* ---------- Autores ---------- */
+/** Autores com perfil público. Com o Sanity ativo, foto, biografia e trajetória são editadas no documento "Autor". */
+export async function getPeople(): Promise<PersonProfile[]> {
+  if (!cmsEnabled) return localPeople;
+  const rows = await groq<PersonProfile[]>(`*[_type=="author" && defined(slug.current) && defined(shortBio)]{
+    "slug": slug.current, name, fullName, role, headline, "image": photo.asset->url, "imageAlt": photo.alt,
+    "shortBio": {"withExperience": shortBio, "withoutExperience": coalesce(shortBioWithoutExperience, shortBio)},
+    "experience": {"text": coalesce(experience.text, ""), "validated": coalesce(experience.validated, false)},
+    "intro": coalesce(intro, []), "career": coalesce(career, []), "education": coalesce(education, []),
+    "indicators": coalesce(indicators, []), "expertise": coalesce(expertise, []), "platforms": coalesce(platforms, []),
+    "segments": coalesce(segments, []), "rodRole": coalesce(rodRole, ""), "appearances": coalesce(appearances, []), "sameAs": coalesce(sameAs, [])
+  }`, {}, ["author"]);
+  return rows.length ? rows : localPeople;
+}
+
+export async function getPersonByName(name?: string) {
+  if (!name) return undefined;
+  return (await getPeople()).find((p) => p.name.toLowerCase() === name.toLowerCase() || p.slug === name);
 }

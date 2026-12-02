@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { legacyRedirects } from "./content/redirects";
 
 const isPreview = process.env.STATIC_EXPORT === "1";
 
@@ -12,6 +13,11 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   poweredByHeader: false,
+  ...(isPreview ? {} : {
+    async redirects() {
+      return legacyRedirects.map((r) => ({ ...r, permanent: true }));
+    },
+  }),
 };
 
 export default nextConfig;

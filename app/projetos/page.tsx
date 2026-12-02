@@ -3,6 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProjects } from "@/lib/cms";
 import { buildMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { graph, webPage, itemList } from "@/lib/schema";
+
 import { PageHead, ContactSection } from "@/components/sections";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { ProjectFilter } from "@/components/ProjectFilter";
@@ -22,6 +25,7 @@ export default async function ProjetosPage() {
       <PageHead eyebrow="Projetos" title={<>Conheça alguns dos nossos <span className="serif-accent">trabalhos</span>.</>}
         text="Projetos de marketing, conteúdo, campanhas e sites. Cada trabalho mostra o contexto, o que foi desenvolvido e, quando disponíveis, os resultados comprovados.">
         <Breadcrumbs items={[{ href: "/projetos", label: "Projetos" }]} />
+        <JsonLd data={graph(webPage({ path: "/projetos", type: "CollectionPage", name: "Projetos e cases da Unaro", description: "Projetos de marketing, conteúdo, campanhas e sites desenvolvidos pela Unaro." }), itemList("/projetos", projects.filter((p) => !p.demo).map((p) => `${p.types.includes("websites") || p.types.includes("landing-pages") ? "/sites" : "/projetos"}/${p.slug}`)))} />
       </PageHead>
       <section className="container-x pb-10">
         <Link href="/sites" className="group flex items-center justify-between gap-6 rounded-[1.5rem] bg-ink p-7 text-paper sm:p-10">
